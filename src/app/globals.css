@@ -82,3 +82,27 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes rotate {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  .glowing-border {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(to bottom, hsl(var(--card)), hsl(var(--card))),
+      conic-gradient(from var(--angle), hsl(var(--primary) / 0.8), hsl(var(--accent) / 0.8), hsl(220 70% 50% / 0.8), hsl(160 60% 45% / 0.8), hsl(var(--primary) / 0.8));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    animation: rotate 4s linear infinite;
+  }
+}

@@ -26,18 +26,12 @@ const ChatMessage = ({ message }: ChatMessageProps) => {
       )}
       <div
         className={cn(
-          'max-w-md rounded-lg p-3 shadow-md relative overflow-hidden',
+          'max-w-md rounded-lg p-3 shadow-md',
           isUser
-            ? 'bg-primary/80 text-primary-foreground dark:bg-primary/50 dark:backdrop-blur-sm'
-            : 'bg-secondary text-secondary-foreground dark:bg-white/10 dark:backdrop-blur-sm'
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-secondary text-secondary-foreground dark:glowing-border'
         )}
       >
-        <div
-          className={cn(
-            'absolute -inset-4 bg-gradient-to-bl from-transparent via-transparent to-primary/30 opacity-0 transition-opacity duration-500 dark:opacity-40',
-             isUser ? 'to-white/20' : 'to-accent/30'
-          )}
-        />
         <div className="text-sm relative">{message.content}</div>
       </div>
       {isUser && (

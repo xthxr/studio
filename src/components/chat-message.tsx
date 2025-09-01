@@ -26,13 +26,20 @@ const ChatMessage = ({ message }: ChatMessageProps) => {
       )}
       <div
         className={cn(
-          'max-w-md rounded-lg p-3 shadow-md',
+          'max-w-md rounded-lg p-3 shadow-md relative overflow-hidden',
           isUser
-            ? 'bg-primary text-primary-foreground'
-            : 'bg-secondary text-secondary-foreground'
+            ? 'bg-primary/80 text-primary-foreground dark:bg-primary/50 dark:backdrop-blur-sm'
+            : 'bg-secondary text-secondary-foreground dark:bg-white/10 dark:backdrop-blur-sm'
         )}
       >
-        <div className="text-sm">{message.content}</div>
+        <div
+          className={cn(
+            'absolute inset-0 size-full bg-gradient-to-br from-white/20 to-transparent opacity-0 transition-opacity duration-500 dark:opacity-10',
+             isUser ? 'from-white/30' : 'from-white/20'
+          )}
+          style={{ transform: 'rotate(45deg) scale(1.5)', transformOrigin: 'center' }}
+        />
+        <div className="text-sm relative">{message.content}</div>
       </div>
       {isUser && (
         <Avatar className="h-8 w-8">

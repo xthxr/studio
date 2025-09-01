@@ -120,7 +120,7 @@ export default function Home() {
               )}
               disabled={isLoading}
             />
-            <Button type="submit" size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isLoading}>
+            <Button type="submit" size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground dark:glowing-border dark:border-none" disabled={isLoading}>
               <Send className="h-4 w-4" />
             </Button>
           </form>

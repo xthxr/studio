@@ -105,4 +105,26 @@
     background-clip: padding-box, border-box;
     animation: rotate 4s linear infinite;
   }
+
+  .glowing-text {
+    animation: glowing-text-animation 4s linear infinite;
+  }
+
+  @keyframes glowing-text-animation {
+    0% {
+      filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.8));
+    }
+    25% {
+      filter: drop-shadow(0 0 2px hsl(var(--accent) / 0.8));
+    }
+    50% {
+      filter: drop-shadow(0 0 2px hsl(220 70% 50% / 0.8));
+    }
+    75% {
+      filter: drop-shadow(0 0 2px hsl(160 60% 45% / 0.8));
+    }
+    100% {
+      filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.8));
+    }
+  }
 }

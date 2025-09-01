@@ -34,10 +34,9 @@ const ChatMessage = ({ message }: ChatMessageProps) => {
       >
         <div
           className={cn(
-            'absolute inset-0 size-full bg-gradient-to-br from-white/20 to-transparent opacity-0 transition-opacity duration-500 dark:opacity-10',
-             isUser ? 'from-white/30' : 'from-white/20'
+            'absolute -inset-4 bg-gradient-to-bl from-transparent via-transparent to-primary/30 opacity-0 transition-opacity duration-500 dark:opacity-40',
+             isUser ? 'to-white/20' : 'to-accent/30'
           )}
-          style={{ transform: 'rotate(45deg) scale(1.5)', transformOrigin: 'center' }}
         />
         <div className="text-sm relative">{message.content}</div>
       </div>

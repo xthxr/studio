@@ -9,6 +9,7 @@ import ChatMessage from '@/components/chat-message';
 import LoadingDots from '@/components/loading-dots';
 import type { Message } from '@/lib/types';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -113,7 +114,10 @@ export default function Home() {
               placeholder="Type your prompt here..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="flex-1 bg-secondary border-none focus-visible:ring-1 focus-visible:ring-primary"
+              className={cn(
+                'flex-1 bg-background text-foreground focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-primary',
+                'dark:glowing-border'
+              )}
               disabled={isLoading}
             />
             <Button type="submit" size="icon" className="bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isLoading}>

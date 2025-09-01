@@ -97,9 +97,9 @@
   }
 
   .glowing-border {
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     background-image:
-      linear-gradient(to bottom, hsl(var(--card)), hsl(var(--card))),
+      linear-gradient(to bottom, hsl(var(--background)), hsl(var(--background))),
       conic-gradient(from var(--angle), hsl(var(--primary) / 0.8), hsl(var(--accent) / 0.8), hsl(220 70% 50% / 0.8), hsl(160 60% 45% / 0.8), hsl(var(--primary) / 0.8));
     background-origin: border-box;
     background-clip: padding-box, border-box;

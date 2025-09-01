@@ -16,6 +16,7 @@ export default function Home() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const nextMessageId = React.useId();
 
   useEffect(() => {
     setTimeout(() => {
@@ -37,7 +38,7 @@ export default function Home() {
     if (!input.trim()) return;
 
     const userMessage: Message = {
-      id: Date.now().toString(),
+      id: nextMessageId,
       role: 'user',
       content: input,
     };
@@ -51,7 +52,7 @@ export default function Home() {
         window.open('https://gfgcdn.com/tu/Vn5/', '_blank');
       };
       const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
+        id: nextMessageId + '-ai',
         role: 'ai',
         content: (
           <div>
@@ -115,7 +116,7 @@ export default function Home() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className={cn(
-                'flex-1 bg-background text-foreground focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-primary',
+                'flex-1 bg-background text-foreground focus-visible:ring-offset-0 focus-visible:ring-0 focus-visible:outline-none',
                 'dark:glowing-border'
               )}
               disabled={isLoading}

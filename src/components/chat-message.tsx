@@ -3,14 +3,12 @@
 import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 
 interface ChatMessageProps {
   message: Message;
-  handleOptionClick: (messageId: string, option: string) => void;
 }
 
-const ChatMessage = ({ message, handleOptionClick }: ChatMessageProps) => {
+const ChatMessage = ({ message }: ChatMessageProps) => {
   const isUser = message.role === 'user';
 
   return (
@@ -35,21 +33,6 @@ const ChatMessage = ({ message, handleOptionClick }: ChatMessageProps) => {
         )}
       >
         <div className="text-sm">{message.content}</div>
-        {message.options && message.showOptions && (
-          <div className="mt-4 flex flex-col items-start space-y-2">
-            {message.options.map((option, index) => (
-              <Button
-                key={index}
-                variant="outline"
-                size="sm"
-                className="bg-background/20 hover:bg-accent/20 border-accent/50 text-accent-foreground"
-                onClick={() => handleOptionClick(message.id, option)}
-              >
-                {option}
-              </Button>
-            ))}
-          </div>
-        )}
       </div>
       {isUser && (
         <Avatar className="h-8 w-8">

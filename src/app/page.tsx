@@ -59,8 +59,8 @@ export default function Home() {
           <div>
             <p>hey loser, go fw chatGPT</p>
             <div className="flex gap-2 mt-2">
-              <Button variant="outline" size="sm" onClick={handleRedirect} className="bg-accent border-accent-foreground text-accent-foreground hover:bg-accent/90">
-                increase AURA
+              <Button variant="outline" size="sm" onClick={handleRedirect} className="dark:glowing-border dark:border-none">
+                <span className="glowing-text">increase AURA</span>
               </Button>
               <Button variant="outline" size="sm" onClick={handleRedirect} className="bg-destructive border-destructive-foreground text-destructive-foreground hover:bg-destructive/90">
                 EXIT

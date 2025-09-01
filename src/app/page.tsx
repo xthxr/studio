@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -86,7 +87,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto w-full p-4">
             {messages.length === 0 && !isLoading && (
               <div className="flex flex-col items-center justify-center h-full text-muted-foreground pt-20">
-                 <Bot className="h-16 w-16 text-primary mb-4" />
+                 <Bot className="h-16 w-16 text-primary mb-4 animate-pulse glowing-text" />
                 <h2 className="text-2xl font-semibold">SpoofGPT</h2>
                 <p>Ask me anything. Or don't. I might take your job.</p>
               </div>
